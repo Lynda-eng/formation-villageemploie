@@ -1,0 +1,11 @@
+- name: Deployer l'application sur le serveur cible
+  hosts: all
+  tasks:
+    - name: Telecharger l'image depuis la registry
+      command: docker pull {{ image }}
+
+    - name: Supprimer l'ancien conteneur s'il existe
+      shell: docker rm -f webapp || true
+
+    - name: Lancer le nouveau conteneur
+      command: docker run -d --name webapp -p 8090:8080 {{ image }}
