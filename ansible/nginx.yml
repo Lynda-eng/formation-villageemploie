@@ -1,0 +1,22 @@
+- name: Installer nginx
+  hosts: all
+  become: true
+  vars:
+    mavariable: "Bonjour"
+  tasks:
+    - name: Installer nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Page d'accueil personnalisee
+      copy:
+        content: "<h1>{{ mavariable }}</h1>\n"
+        dest: /var/www/html/index.html
+
+    - name: Demarrer nginx
+      service:
+        name: nginx
+        state: started
+        enabled: true
